@@ -91,11 +91,6 @@ section {
   }
 }
 
-mark {
-  background: gold;
-  color: contrastColor();
-}
-
 .archive-grid,
 .archive-stack {
   border-block: var(--border-width) solid var(--c-border);
