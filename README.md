@@ -1,17 +1,17 @@
-<h1 align="center">
-  Andreas' Notes 🐸
-</h1>
+# Notes 🐸
 
-<p align="center">
-  <strong>Monthly learnings and discoveries related to frontend, the web, and software engineering in general. 👉 <a href="https://notes.a13i.dev">https://notes.a13i.dev</a></strong>
-</p>
+**Monthly learnings and discoveries related to frontend, the web, and software engineering in general**
+
+## Usage
+
+🔗 <https://notes.a13i.dev>
 
 ## Development
 
-Notes is a static website built with [Zola](https://www.getzola.org). The following commands are available:
+Tools: [Zola](https://www.getzola.org) ∙ [pnpm](https://pnpm.io/) ∙ [mise](https://mise.jdx.dev)
 
 ```sh
-mise dev      # Start development server
-mise run fmt  # Format files
-mise build    # Build website for publishing
+mise run dev     # start the dev server
+mise run fmt     # format files
+mise run build   # build the website for publishing
 ```
