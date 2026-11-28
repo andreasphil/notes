@@ -93,33 +93,37 @@
       return nodes;
     }
 
-    function mark(text) {
-      const element = document.createElement("mark");
-      element.textContent = text;
-      return element;
+    function rangeOf(node, start, length) {
+      const range = new Range();
+      range.setStart(node, start);
+      range.setEnd(node, start + length);
+      return range;
     }
 
-    function highlight(element, terms) {
+    function highlightRanges(element, terms) {
       const alternatives = terms
         .toSorted((a, b) => b.length - a.length)
         .map(escapeRegExp)
         .join("|");
       const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(${alternatives})(?![\\p{L}\\p{N}])`, "giu");
 
-      for (const node of textNodes(element)) {
-        const parts = node.textContent.split(pattern);
-        if (parts.length === 1) continue;
-        node.replaceWith(...parts.map((part, i) => (i % 2 ? mark(part) : part)));
-      }
+      return textNodes(element).flatMap((node) =>
+        [...node.textContent.matchAll(pattern)].map((match) =>
+          rangeOf(node, match.index, match[0].length),
+        ),
+      );
     }
 
-    function renderResult({ html, text, url, icon, date }, terms) {
-      const result = template.content.cloneNode(true);
+    function setHighlights(ranges) {
+      CSS.highlights?.set("search", new Highlight(...ranges));
+    }
+
+    function renderResult({ html, text, url, icon, date }) {
+      const result = template.content.cloneNode(true).firstElementChild;
       const prose = result.querySelector(".prose");
-      const source = result.querySelector("li > a");
+      const source = result.querySelector(":scope > a");
 
       prose.innerHTML = html;
-      highlight(prose, terms);
       source.href = url + textFragment(text);
       source.prepend(`${icon} ${date}`);
 
@@ -128,6 +132,7 @@
 
     function showEmpty(message) {
       list.replaceChildren();
+      setHighlights([]);
       empty.textContent = message;
       results.setAttribute("has-fallback", "empty");
     }
@@ -165,7 +170,11 @@
         return;
       }
 
-      list.replaceChildren(...matches.map(({ id, terms }) => renderResult(documents[id], terms)));
+      const items = matches.map(({ id }) => renderResult(documents[id]));
+      list.replaceChildren(...items);
+      setHighlights(
+        items.flatMap((item, i) => highlightRanges(item.querySelector(".prose"), matches[i].terms)),
+      );
       results.setAttribute("has-fallback", "");
     }
 

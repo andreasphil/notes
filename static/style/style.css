@@ -203,3 +203,8 @@ footer {
     }
   }
 }
+
+::highlight(search) {
+  background-color: gold;
+  color: black;
+}
