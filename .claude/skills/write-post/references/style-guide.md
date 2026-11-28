@@ -35,6 +35,20 @@ icon = "🍇"
 - Rhetorical questions are a fine way to open a bullet when introducing a broader topic ("Is React the last JavaScript framework? How do you design frameworks for code that might not be written by humans?").
 - A light aside in parentheses, or an occasional strikethrough correction (`Safari ~~19~~ 26`), is consistent with the tone — dry, a little playful, never forced.
 
+## Structure and search
+
+The search page (`templates/search.json`) splits each post's raw markdown into individual results. It splits at `### ` headings, then at every **blank line followed by `- ` at the start of a line**. Each piece is rendered as markdown on its own. Keep posts compatible with that:
+
+- Separate top-level bullets with a blank line (see Bullets). Each one becomes its own search result.
+- Indent everything that belongs to a bullet (nested lists, follow-up paragraphs, code). Indented content never matches the split and stays with its bullet.
+- Non-indented content between bullets (a blockquote, a paragraph, `---`) attaches to the bullet **above** it. That's fine for a quote that belongs to the previous item, but text that introduces the _next_ item ends up in the wrong result.
+- Intro text before the first bullet becomes a result of its own.
+- Tight lists (no blank lines between bullets), numbered lists, and `*`/`+` bullets don't split. Each becomes one result, with its first bullet rendered as a plain paragraph.
+- Use `###` for section headings, and only when bullets follow directly. The heading line is dropped from results, and **any text between a `###` heading and its first bullet is dropped with it**. Other heading levels don't split and end up inside the previous result.
+- Don't use reference-style links (`[text][1]`) or footnotes. Each piece is rendered without the rest of the post, so the definitions are missing.
+- Avoid `+++` anywhere in the body. Front matter is stripped by taking everything after the last `+++`.
+- A fenced code block containing a blank line followed by `- ` at the start of a line (e.g. YAML) gets split in the middle. Indent such blocks inside a bullet or avoid them.
+
 ## Links
 
 - Trailing punctuation that follows a link in the sentence — `.` `,` `:` `;` — goes **inside** the link brackets, so the punctuation is part of the clickable text:
