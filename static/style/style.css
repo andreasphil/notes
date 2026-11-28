@@ -66,6 +66,10 @@ body {
   padding-inline: 0;
 }
 
+nav a[aria-current="page"] {
+  color: var(--primary);
+}
+
 h2,
 h3 {
   text-transform: capitalize;
