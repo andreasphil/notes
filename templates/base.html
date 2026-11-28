@@ -15,6 +15,18 @@
       href="{{ get_url(path='notes/atom.xml', trailing_slash=false) }}"
     />
 
+    <!-- Prerender search on hover -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": { "href_matches": "{{ get_url(path='@/search.md') }}" },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+
     <!-- Styles -->
     <link rel="stylesheet" href="{{ get_url(path='style/style.css') }}" />
   </head>
@@ -46,9 +58,12 @@
             </a>
           </li>
           <li>
-            <a href="https://github.com/andreasphil/notes" target="_blank">
-              View Source
-            </a>
+            {% set search_path = get_url(path='@/search.md') %}
+            {% set is_search = current_url is defined and current_url == search_path %}
+            <a href="{{ search_path }}" {% if is_search %}aria-current="page"{% endif %}>Search</a>
+          </li>
+          <li>
+            <a href="https://github.com/andreasphil/notes" target="_blank">View Source</a>
           </li>
         </ul>
       </nav>

@@ -1,0 +1,29 @@
+{% if section is not defined %}
+  {% set notes_section = get_section(path="notes/_index.md") %}
+  [
+  {% for note in notes_section.pages %}
+    {% set raw = load_data(path="content/" ~ note.relative_path, format="plain") %}
+    {% set body = raw | split(pat="+++") | last %}
+    {
+      "url": {{ note.permalink | json_encode | safe }},
+      "icon": {{ note.extra.icon | json_encode | safe }},
+      "date": {{ note.date | date(format="%B %Y") | json_encode | safe }},
+      "month": {{ note.date | date(format="%Y-%m") | json_encode | safe }},
+      "items": [
+      {% for part in body | split(pat="\n\n### ") %}
+        {% set is_first_part = loop.first %}
+        {% set is_last_part = loop.last %}
+        {% for chunk in part | split(pat="\n\n- ") %}
+          {% if chunk | trim and (is_first_part or not loop.first) %}
+            {{ chunk | markdown | json_encode | safe }}
+          {% else %}
+            ""
+          {% endif %}
+          {% if not (loop.last and is_last_part) %},{% endif %}
+        {% endfor %}
+      {% endfor %}
+      ]
+    }{% if not loop.last %},{% endif %}
+  {% endfor %}
+  ]
+{% endif %}

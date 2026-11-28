@@ -4,7 +4,7 @@ description = "Monthly learnings and discoveries related to frontend, the web, a
 author = "Andreas"
 default_language = "en"
 generate_feeds = true
-feed_filenames = ["atom.xml"]
+feed_filenames = ["atom.xml", "search.json"]
 
 [markdown]
 smart_punctuation = true
