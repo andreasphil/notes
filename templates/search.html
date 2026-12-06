@@ -25,19 +25,19 @@
       />
     </section>
 
-    <div class="search" has-fallback="loading">
+    <div class="search" data-has-fallback="loading">
       <ol class="search-results"></ol>
 
-      <div fallback-for="loading">
+      <div data-fallback-for="loading">
         <p aria-busy="true">Loading search index…</p>
       </div>
 
-      <div fallback-for="empty">
+      <div data-fallback-for="empty">
         {{ search_icon | safe }}
         <p></p>
       </div>
 
-      <div fallback-for="error">
+      <div data-fallback-for="error">
         <p>Couldn’t load the search index. Please try again later.</p>
       </div>
     </div>
@@ -60,7 +60,7 @@
     const input = document.querySelector('input[type="search"]');
     const results = document.querySelector(".search");
     const list = results.querySelector("ol");
-    const empty = results.querySelector('[fallback-for="empty"] > p');
+    const empty = results.querySelector('[data-fallback-for="empty"] > p');
     const template = document.querySelector("template");
 
     let search;
@@ -134,7 +134,7 @@
       list.replaceChildren();
       setHighlights([]);
       empty.textContent = message;
-      results.setAttribute("has-fallback", "empty");
+      results.setAttribute("data-has-fallback", "empty");
     }
 
     function plural(count, word) {
@@ -175,7 +175,7 @@
       setHighlights(
         items.flatMap((item, i) => highlightRanges(item.querySelector(".prose"), matches[i].terms)),
       );
-      results.setAttribute("has-fallback", "");
+      results.setAttribute("data-has-fallback", "");
     }
 
     function updateUrl(query) {
@@ -219,7 +219,7 @@
       search.addAll(documents.map(({ text }, id) => ({ id, text })));
       render(input.value);
     } catch {
-      results.setAttribute("has-fallback", "error");
+      results.setAttribute("data-has-fallback", "error");
     }
   </script>
 {% endblock content %}

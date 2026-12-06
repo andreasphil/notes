@@ -8,7 +8,6 @@
     --border-radius-large: 0px;
     --c-border-variant: var(--c-border);
     --c-fg-variant: var(--neutral-500);
-    --c-glass: var(--c-surface-bg);
     --font-weight-bold: 500;
     --primary: light-dark(oklch(54% 0.2 230), oklch(64% 0.14 230));
     --tint: 230;
@@ -82,7 +81,7 @@ article {
 }
 
 article,
-section {
+main section {
   border-bottom: var(--border-width) solid var(--c-border);
   padding: var(--body-padding-y) var(--body-padding-x);
 
@@ -157,7 +156,7 @@ footer {
   border-bottom: var(--border-width) solid var(--c-border);
   display: flow-root;
 
-  > [fallback-for] {
+  > [data-fallback-for] {
     margin: var(--body-padding-y) var(--body-padding-x);
   }
 }
