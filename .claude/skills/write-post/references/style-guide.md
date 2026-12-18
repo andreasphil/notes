@@ -109,6 +109,8 @@ Use `[...]` to mark elisions inside a blockquote, same as ordinary quoting conve
 - [**Vite 8,**](https://vite.dev/blog/announcing-vite8) replacing esbuild and Rollup with a faster, unified bundler during both development and production; as well as integrated devtools and built-in support for tsconfig `paths`.
 ```
 
+- Keep each entry to **one concise sentence**: the release name plus its one or two most important changes. Drop secondary details like additional features, benchmarks, or migration guide links rather than adding a second sentence.
+
 - Entries are ordered alphabetically by product/tool name.
 
 - Major versions are written **without a trailing `.0`**. Minor and patch versions keep their numbers as written. Applies to release candidates and other prereleases too.
