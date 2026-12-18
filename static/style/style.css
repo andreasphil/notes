@@ -17,7 +17,7 @@
     --font-size: clamp(14px, 0.187vw + 13.308px, 16px);
 
     @supports (width: calc(1px * progress(1px, 0px, 2px))) {
-      --body-padding-x: calc(1rem + 1rem * progress(100dvw, 24rem, 90rem));
+      --body-padding-x: round(1rem + 1rem * progress(100dvw, 24rem, 90rem), 2px);
       --body-padding-y: calc(3rem + 1rem * progress(100dvw, 24rem, 90rem));
       --font-size: calc(14px + 2px * progress(100dvw, 24rem, 90rem));
     }
@@ -90,11 +90,12 @@ main section {
   }
 }
 
-.archive-grid,
-.archive-stack {
+.archive-grid {
+  background: var(--c-border);
   border-block: var(--border-width) solid var(--c-border);
   display: grid;
   gap: var(--border-width);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   list-style-type: none;
   margin-inline: calc(-1 * var(--body-padding-x));
   padding: 0;
@@ -104,26 +105,10 @@ main section {
     box-shadow: none;
     height: 100%;
   }
-}
-
-.archive-grid {
-  background: var(--c-border);
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-}
-
-.archive-stack {
-  li:not(:last-child) .card {
-    border-bottom: var(--border-width) solid var(--c-border);
-  }
 
   @supports (rule: 1px solid black) {
-    gap: var(--border-width);
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    background: none;
     rule: var(--border-width) solid var(--c-border);
-
-    li:not(:last-child) .card {
-      border-bottom: none;
-    }
   }
 }
 
