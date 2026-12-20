@@ -14,7 +14,7 @@
       {%- endif -%}
     "
   />
-  <icon>{{ get_url(path='assets/favicon.png') }}</icon>
+  <icon>{{ get_url(path='assets/icon-192.png') }}</icon>
   <generator uri="https://www.getzola.org/">Zola</generator>
   {% if last_updated is defined %}<updated
     >{{ last_updated | date(format="%Y-%m-%dT%H:%M:%S%:z") }}</updated
